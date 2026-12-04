@@ -1,0 +1,20 @@
+# Code-understanding rehearsal
+
+Use these notes to understand the code, then trace actual methods and answer without reading a script.
+
+1. **What happens each tick?** Game.tick first requires RUNNING, commits the queued direction, computes the destination, wraps when permitted, determines growth, and validates wall/body collision. Only a valid move updates the snake. It ages abilities, awards points and applies the collected subtype's effect, then wins or creates another coin.
+2. **Why separate model and JavaFX?** The model contains no graphics, timing or key-code dependency. JUnit can create Game with a seeded random source and call tick without a display. The controller translates events and elapsed time; the view reads state.
+3. **How is a reversal blocked?** Direction.opposite compares movement vectors. Game.turn compares with the committed direction and accepts one queued input per simulation step. Up then Right before a tick cannot turn a left-facing snake into its neck.
+4. **Why is the tail special?** The body list is tail first. On a non-growing step its first cell vacates, so moving into that cell is legal. Growth retains it, so that same destination is a collision. Snake.collides tests this before mutating the list.
+5. **What is polymorphic about coins?** Coin defines points, sprite and apply. Subclasses override these; Game calls coin.apply(this) without inspecting runtime types. CoinFactory chooses the subtype with a distinct branch for each power.
+6. **How does placement avoid an infinite loop?** The engine enumerates free cells once. The factory chooses one index or returns empty for an empty list. Obstacles also consume a finite candidate list; no rejection loop can run forever.
+7. **What does Silver guarantee?** It excludes snake/coin cells and three forward cells. Each candidate wall is retained only if a flood fill reaches every static non-wall cell. It does not guarantee a route around the current snake body or prevent later player mistakes.
+8. **Why count effect duration in steps?** The engine can be deterministic and pausing cannot consume ability time. Phase lasts 45 future moving steps; Rush lasts 40 and applies double points during its final active step. This is separate from real-time seconds.
+9. **What is the scoring formula?** Base coin value times combo (1..4), times two when Rush was active at the start of the collecting step. Gold's base is 15; other coins are 5. The collection that grants Rush is not doubled by its newly granted effect.
+10. **How does timing work?** AnimationTimer supplies monotonic nanoseconds. The controller accumulates elapsed seconds, steps at 1/game.speed(), caps a frame's elapsed contribution at 0.2 seconds, and discards inactive time. View changes and reset stop or clear timing state.
+11. **How are scores saved?** ScoreStore is an interface. FileScoreStore retains a maximum in memory, writes a sibling temporary Properties file, then atomically replaces the destination if supported. Failures preserve the session score and report storage unavailable.
+12. **What do the tests not prove?** They cover selected deterministic examples and desktop flows. They do not prove all possible procedural layouts, player routes, hardware or operating systems. A second-folder build is not a second-computer test.
+13. **What existing code was maintained?** The Snake movement representation, coin hierarchy and JavaFX application/menu/controller/view roles come from the supplied project. The original code remains in Git. Compare `git show 98a40f8:src/main/java/com/comp2042/Snake.java` with model/Snake.java and explain each responsibility removed.
+14. **What would you improve next?** Add replayable input recordings and more randomized invariant tests, improve layout accessibility on smaller screens, and test on another OS. Explain the benefit and tradeoff instead of claiming these are implemented.
+
+Hands-on exercise: change the seed, predict the first collectible using CoinFactory, add a new failing behavior test, make it pass, and explain why the fix works. Do not submit until you can explain the code and honestly describe AI assistance.

@@ -1,0 +1,3 @@
+10�� 30, 2026 8:02:47 ���� com.sun.javafx.application.PlatformImpl startup
+����: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @441772e'
+PACKAGED_JAR_SMOKE_OK: menu, game, sprites, CSS, different working directory

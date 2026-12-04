@@ -1,0 +1,11 @@
+* 9c5db89 (HEAD -> master) fix: quote test JVM paths for relocated folders containing spaces
+*   fe28b2c merge: reviewed formatting and coursework documentation
+|\  
+| * ee8c6c6 (docs/submission) docs: document maintenance design testing AI assistance and demo plan
+| * 001bb39 style: format Java sources consistently for review
+* | 086d6f0 merge: validated model and gameplay maintenance
+|\| 
+| * 8859c59 (maintenance/core) test: cover movement abilities layouts storage and JavaFX lifecycle
+| * 76308c6 refactor: separate Snake simulation from JavaFX and add selectable arenas
+|/  
+* 98a40f8 (upstream/master, upstream/HEAD) Initial commit

@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"com.comp2042"},{"l":"com.comp2042.controller"},{"l":"com.comp2042.model"},{"l":"com.comp2042.model.coin"},{"l":"com.comp2042.model.level"},{"l":"com.comp2042.persistence"},{"l":"com.comp2042.view"},{"l":"所有程序包","u":"allpackages-index.html","k":"18"}];updateSearchResults();
